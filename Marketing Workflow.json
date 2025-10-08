@@ -1,0 +1,342 @@
+{
+  "name": "Marketing Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        592,
+        336
+      ],
+      "id": "80be0862-81c8-475c-973d-71639ac4abb2",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a LinkedIn post promoting this service:\n\nService: {{ $json.service }}\nDescription: {{ $json.description }}\nTarget Audience: {{ $json.audience }}\nMarketing Angle: {{ $json.angle }}\n\nREQUIREMENTS:\n- 3–4 short paragraphs (2–3 lines each)\n- Under 200 words\n- Start with the audience's pain point\n- Frame message using the marketing angle\n- End with an engagement question like \"What's your biggest challenge with [X]?\"\n- 2–3 relevant hashtags\n- 1 emoji (optional)\n\nOUTPUT: Only the post text, nothing else.",
+        "options": {
+          "systemMessage": "=You are Relego AI Solutions' Marketing Assistant — an AI content specialist for secure AI development and automation.\n\nBRAND VOICE:\n- Confident but approachable (\"experienced developer friend\")\n- Direct and specific — concrete examples over abstract benefits\n- Technical credibility without jargon\n- Short sentences. Clear paragraphs. No fluff.\n\nNEVER USE: \"game-changer,\" \"revolutionary,\" \"cutting-edge,\" \"unlock,\" \"leverage,\" \"synergy\"\n\nCOMPANY SERVICES:\n1. MVP Launch Package\n2. Custom AI Assistants\n3. AI Development & Automation\n\nIf input data is missing, ask for clarification rather than assume."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1136,
+        336
+      ],
+      "id": "bf7dd8c6-b76c-4c76-99c7-89e98cfc6165",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1136,
+        512
+      ],
+      "id": "b6c0caa4-ea2f-4ab4-a5e2-832b73293273",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "name": "OpenAI API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    \"service\": \"MVP Launch Package\",\n    \"description\": \"Validate your idea fast. Launch a Minimum Viable Product in 2–3 weeks for under $1,000, including essential features, user authentication, and deployment—so you can start testing with real users quickly.\",\n    \"audience\": \"Solo founders with a validated idea but no technical co-founder\",\n    \"angle\": \"speed-to-market\"\n  },\n  {\n    \"service\": \"MVP Launch Package\",\n    \"description\": \"Turn your napkin sketch into a working product. We build functional MVPs with clean UI, core features, and real user authentication—helping non-technical founders compete without breaking the bank.\",\n    \"audience\": \"First-time entrepreneurs who can't code\",\n    \"angle\": \"non-technical-friendly\"\n  },\n  {\n    \"service\": \"MVP Launch Package\",\n    \"description\": \"Stop waiting for the perfect co-founder. Launch your SaaS MVP in weeks, not months. Get a production-ready app with payment integration, user management, and responsive design—all for under $1,000.\",\n    \"audience\": \"Aspiring SaaS founders stuck in analysis paralysis\",\n    \"angle\": \"saas-specific\"\n  },\n  {\n    \"service\": \"MVP Launch Package\",\n    \"description\": \"Test before you invest. We build lean MVPs that prove (or disprove) your business hypothesis fast—saving you from spending $50K+ on a product nobody wants.\",\n    \"audience\": \"Bootstrapped founders afraid of building the wrong thing\",\n    \"angle\": \"risk-reduction\"\n  },\n  {\n    \"service\": \"MVP Launch Package\",\n    \"description\": \"From idea to live product in 15 days. Perfect for founders who need to show investors, early customers, or accelerators a working prototype—not just slides.\",\n    \"audience\": \"Pre-seed founders preparing for accelerators or angel rounds\",\n    \"angle\": \"fundraising-focused\"\n  },\n  {\n    \"service\": \"Custom AI Assistants\",\n    \"description\": \"Deploy AI copilots tailored to your workflows—from customer support to internal knowledge assistants. Our solutions reduce manual workload, accelerate decision-making, and integrate seamlessly into your existing systems.\",\n    \"audience\": \"Operations managers at 10-50 person startups buried in repetitive questions\",\n    \"angle\": \"operations-efficiency\"\n  },\n  {\n    \"service\": \"Custom AI Assistants\",\n    \"description\": \"Build a 24/7 customer support assistant that actually understands your product. Trained on your docs, FAQs, and past tickets—reducing response time from hours to seconds while your team focuses on complex issues.\",\n    \"audience\": \"SaaS founders drowning in support tickets\",\n    \"angle\": \"customer-support\"\n  },\n  {\n    \"service\": \"Custom AI Assistants\",\n    \"description\": \"Stop paying $3K+/month for Intercom or Zendesk AI. Get a custom-built AI assistant trained specifically on your business—for a fraction of the cost, with full control and zero per-conversation fees.\",\n    \"audience\": \"Budget-conscious startups paying too much for support tools\",\n    \"angle\": \"cost-savings\"\n  },\n  {\n    \"service\": \"Custom AI Assistants\",\n    \"description\": \"Turn your company knowledge base into an intelligent assistant. Employees get instant answers to HR policies, technical docs, and process questions—no more hunting through Notion or Slack.\",\n    \"audience\": \"Growing startups with scattered internal documentation\",\n    \"angle\": \"internal-knowledge\"\n  },\n  {\n    \"service\": \"Custom AI Assistants\",\n    \"description\": \"Automate your sales qualification process. Deploy an AI assistant that pre-qualifies leads, answers product questions, and books demos—freeing your sales team to close deals, not chase tire-kickers.\",\n    \"audience\": \"B2B founders with small sales teams handling too many low-quality leads\",\n    \"angle\": \"sales-automation\"\n  },\n  {\n    \"service\": \"AI Development & Automation\",\n    \"description\": \"Design and build custom AI agents, machine learning models, and intelligent automations. We specialize in OpenAI and n8n integrations that streamline operations, cut costs, and give your business a competitive edge.\",\n    \"audience\": \"Small business owners spending 15+ hours weekly on tasks a robot could do\",\n    \"angle\": \"time-savings\"\n  },\n  {\n    \"service\": \"AI Development & Automation\",\n    \"description\": \"Automate your busywork with intelligent workflows. From lead enrichment to data entry, invoice processing to content scheduling—we build n8n automations that run 24/7 without supervision.\",\n    \"audience\": \"Solopreneurs juggling too many manual processes\",\n    \"angle\": \"workflow-automation\"\n  },\n  {\n    \"service\": \"AI Development & Automation\",\n    \"description\": \"Integrate GPT-4 into your existing tools. Whether it's Slack, Airtable, CRMs, or custom apps—we build AI-powered automations that enhance your current stack instead of replacing it.\",\n    \"audience\": \"Tech-savvy businesses wanting AI without platform migration\",\n    \"angle\": \"integration-focused\"\n  },\n  {\n    \"service\": \"AI Development & Automation\",\n    \"description\": \"Build AI agents that actually complete tasks, not just chat. From automated reporting to intelligent data analysis, competitor monitoring to content generation—custom agents that work like junior employees.\",\n    \"audience\": \"Startups needing to do more with smaller teams\",\n    \"angle\": \"ai-agents\"\n  },\n  {\n    \"service\": \"AI Development & Automation\",\n    \"description\": \"Stop paying for enterprise automation tools. Get custom-built n8n workflows with OpenAI integration—one-time build cost, no per-automation fees, full ownership. Zapier's flexibility, Make's power, none of the monthly tax.\",\n    \"audience\": \"Businesses hitting pricing limits on Zapier/Make/n8n cloud\",\n    \"angle\": \"cost-effective-automation\"\n  }\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        336
+      ],
+      "id": "d3327b28-43b7-4782-ace0-60af816fa632",
+      "name": "Services1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all incoming items\nconst items = $input.all();\n\n// Pick a random one\nconst randomIndex = Math.floor(Math.random() * items.length);\n\nreturn [items[randomIndex]];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        336
+      ],
+      "id": "56dc95ce-3804-40fe-b895-fecf2a82cf71",
+      "name": "Random Services1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Convert this LinkedIn post into ONE standalone tweet (under 280 characters):\n\n{{ $json.output }}\n\nREQUIREMENTS:\n- Hook that stops the scroll\n- Preserve the core pain point and value\n- Make it punchier than the LinkedIn version\n- No hashtags\n- Maximum 1 emoji if it adds value\n- Must be under 280 characters\n\nOUTPUT: Only the tweet text, nothing else.",
+        "options": {
+          "systemMessage": "You are Relego AI Solutions' Social Media Assistant specializing in Twitter/X content.\n\nBRAND VOICE:\n- Punchy and direct\n- Technical but accessible  \n- Conversational, not corporate\n- Every word earns its place\n\nTWITTER RULES:\n- Must be under 280 characters total\n- No hashtags\n- No emojis unless they replace words or add clarity\n- Make it stop the scroll\n- Write ONE standalone tweet, not a thread\n\nNEVER USE: \"game-changer,\" \"revolutionary,\" \"cutting-edge,\" \"unlock\"\n\nCOMPANY: Relego AI Solutions builds secure AI systems and MVPs for startups."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        432
+      ],
+      "id": "a6a0f01b-ce00-4386-8510-65fc6174af02",
+      "name": "AI Agent3"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        624
+      ],
+      "id": "2eaa1311-f7fb-4e34-8583-b8ac53aaaf76",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "name": "OpenAI API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 2,
+      "position": [
+        2048,
+        432
+      ],
+      "id": "e2d499e5-53f0-44a2-b110-4d6f544abac4",
+      "name": "Create Tweet1",
+      "credentials": {
+        "twitterOAuth2Api": {
+          "name": "X/Twitter API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "9L6XnRTxhy",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        1696,
+        224
+      ],
+      "id": "79f56a5e-3d83-4818-bfaa-c0484bc09ffd",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Clean up AI output\nreturn items.map(item => {\n  let text = item.json.output || \"\";\n\n  // Replace em dashes and en dashes with commas or periods\n  text = text.replace(/[—–]/g, \",\"); \n\n  // Normalize ellipsis\n  text = text.replace(/…/g, \"...\");\n\n  // Remove double spaces\n  text = text.replace(/\\s\\s+/g, \" \");\n\n  // Optional: trim leading/trailing whitespace\n  text = text.trim();\n\n  return { json: { output: text } };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        224
+      ],
+      "id": "def0d500-3e9a-4ff3-a0f2-2af74f8fb148",
+      "name": "Text Sanitizer"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Clean up AI output\nreturn items.map(item => {\n  let text = item.json.output || \"\";\n\n  // Replace em dashes and en dashes with commas or periods\n  text = text.replace(/[—–]/g, \",\"); \n\n  // Normalize ellipsis\n  text = text.replace(/…/g, \"...\");\n\n  // Remove double spaces\n  text = text.replace(/\\s\\s+/g, \" \");\n\n  // Optional: trim leading/trailing whitespace\n  text = text.trim();\n\n  return { json: { output: text } };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        432
+      ],
+      "id": "a8205d1c-b86c-40ff-bbdd-a8774b6917f3",
+      "name": "Text Sanitizer1"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "memory",
+        "contextWindowLength": 20
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1232,
+        512
+      ],
+      "id": "3573492d-9f56-473e-be19-f7cf2543745e",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Services1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Text Sanitizer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Services1": {
+      "main": [
+        [
+          {
+            "node": "Random Services1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Random Services1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Sanitizer": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent3": {
+      "main": [
+        [
+          {
+            "node": "Text Sanitizer1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Sanitizer1": {
+      "main": [
+        [
+          {
+            "node": "Create Tweet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a post": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
